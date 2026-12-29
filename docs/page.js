@@ -17,6 +17,4 @@ svgTxt('logo/noir/2-ruban-nom-baseline.svg?v=2').then(t=>{const [,,W,H]=/viewBox
  s.setAttribute('viewBox',`${-M} ${-M} ${W+2*M} ${H+2*M}`);
  const mod=(cx,cy)=>`<path fill="#8D969F" transform="translate(${f(cx-o.b.x-o.b.width/2)} ${f(cy-o.b.y-x/2)})" d="${od}"/>`,li=(a,b,c,d)=>`<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
  s.insertAdjacentHTML('beforeend',`<g stroke="#6A737D" vector-effect="non-scaling-stroke" stroke-width="1.6">${[-x,0,W,W+x].map(v=>li(v,-M,v,H+M)).join('')}${[-x,0,H,H+x].map(v=>li(-M,v,W+M,v)).join('')}</g>`+mod(-x/2,H/2)+mod(W+x/2,H/2)+mod(W/2,-x/2)+mod(W/2,H+x/2));z.dataset.module=f(x/W*100)});
-const ajuster=()=>document.querySelectorAll("#specimens b").forEach(b=>{b.style.fontSize="";const d=b.parentElement,c=getComputedStyle(d),l=d.clientWidth-parseFloat(c.paddingLeft)*2;if(b.scrollWidth>l){b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)*l/b.scrollWidth*.985+"px"}});addEventListener("resize",ajuster);
-ajuster();document.fonts.ready.then(ajuster);
 let td;document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)navigator.clipboard.writeText(c.dataset.c).then(()=>c.dataset.c+' copié',()=>'La copie n’a pas marché').then(t=>{$('dit').textContent=t;$('dit').className='v';clearTimeout(td);td=setTimeout(()=>$('dit').className='',1500)})});
