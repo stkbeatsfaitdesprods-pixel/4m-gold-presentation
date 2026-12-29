@@ -8,3 +8,7 @@ const peindre1=c=>{const k=devicePixelRatio||1,r=c.getBoundingClientRect(),w=Mat
 const oeil=new IntersectionObserver(l=>l.forEach(e=>{e.target._v=e.isIntersecting;if(e.isIntersecting)peindre1(e.target)}),{rootMargin:'120% 0px'});
 const FONDS=[...document.querySelectorAll('canvas.fond')];FONDS.forEach(c=>oeil.observe(c));
 let tf;const taille=new ResizeObserver(()=>{clearTimeout(tf);tf=setTimeout(()=>FONDS.forEach(c=>c._v&&peindre1(c)),120)});FONDS.forEach(c=>taille.observe(c));
+{const VOILE=.4,T=[...document.querySelectorAll('.trans')],L=512,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=L;
+const d=x.createImageData(L,L);let z=4182,som=0;const r=()=>(z=(z*1664525+1013904223)>>>0)/4294967296;
+for(let i=0;i<L*L;i++){const n=.5+(r()+r()+r()-1.5)*.353,v=255*(1-VOILE*Math.max(0,n-.3));som+=v;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}x.putImageData(d,0,0);
+const u=`url(${c.toDataURL()})`,V=T.map(s=>{const v=document.createElement('div');v.className='voile';v.setAttribute('aria-hidden','true');v.style.backgroundImage=u;s.append(v);const b=s.querySelector('.fond');if(b)b.style.filter=`brightness(${(255*L*L/som).toFixed(3)})`;return v}),pas=()=>V.forEach(v=>v.style.backgroundSize=L/(devicePixelRatio||1)+'px');pas();addEventListener('resize',pas)}
