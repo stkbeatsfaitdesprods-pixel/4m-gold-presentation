@@ -1,5 +1,5 @@
 const OR=[[0,'#060B10'],[.2,'#070F17'],[.4,'#0B1926'],[.6,'#182736'],[.8,'#303F4E'],[1,'#415060']];
-const orDessus=(c,x,r,k)=>c.parentElement.matches('.trans,.couv')&&c.parentElement.querySelectorAll(':scope>img').forEach(m=>{m.loading='eager';if(!m.complete||!m.naturalWidth){m.addEventListener('load',()=>{delete c.dataset.t;peindre1(c)},{once:true});return}
+const orDessus=(c,x,r,k)=>c.parentElement.matches('.trans,.couv')&&c.parentElement.querySelectorAll(':scope>img.or').forEach(m=>{m.loading='eager';if(!m.complete||!m.naturalWidth){m.addEventListener('load',()=>{delete c.dataset.t;peindre1(c)},{once:true});return}
  const q=m.getBoundingClientRect();x.imageSmoothingQuality='high';x.drawImage(m,(q.left-r.left)*k,(q.top-r.top)*k,q.width*k,q.height*k);m.style.opacity=0});
 const peindre1=c=>{const k=devicePixelRatio||1,r=c.getBoundingClientRect(),w=Math.round(r.width*k),h=Math.round(r.height*k);if(!w||!h||c.dataset.t===w+'x'+h)return;c.dataset.t=w+'x'+h;c.width=w;c.height=h;const x=c.getContext('2d'),t=c.closest('.trans');
  if(c.dataset.f==='or'){const d=c.closest('.deg'),g=x.createLinearGradient(0,0,d?w:0,d?0:h);OR.forEach(([a,b])=>g.addColorStop(a,b));x.fillStyle=g;x.fillRect(0,0,w,h);orDessus(c,x,r,k);FondLumiere.grainPhoto(x,w,h,25);return}
